@@ -11,11 +11,13 @@ import com.marketdataapi.fmp4j.models.FmpCashFlowStatementGrowth;
 import com.marketdataapi.fmp4j.models.FmpCompanies;
 import com.marketdataapi.fmp4j.models.FmpKeyMetricTtm;
 import com.marketdataapi.fmp4j.models.FmpRatioTtm;
+import com.marketdataapi.fmp4j.models.FmpStockPeers;
 import com.marketdataapi.fmp4j.services.FmpBulkBalanceSheetStatementService;
 import com.marketdataapi.fmp4j.services.FmpBulkCashFlowStatementGrowthService;
 import com.marketdataapi.fmp4j.services.FmpBulkCashFlowStatementService;
 import com.marketdataapi.fmp4j.services.FmpBulkCompaniesService;
 import com.marketdataapi.fmp4j.services.FmpBulkKeyMetricTtmService;
+import com.marketdataapi.fmp4j.services.FmpBulkPeersService;
 import com.marketdataapi.fmp4j.services.FmpBulkRatioTtmService;
 import com.marketdataapi.fmp4j.services.FmpService;
 import com.marketdataapi.fmp4j.types.FmpPart;
@@ -31,6 +33,7 @@ public class FmpBulkClient {
     protected final FmpService<FmpCashFlowStatement> fmpBulkCashFlowService;
     protected final FmpService<FmpCashFlowStatementGrowth> fmpBulkCashFlowStatementGrowthService;
     protected final FmpService<FmpKeyMetricTtm> fmpBulkKeyMetricTtmService;
+    protected final FmpService<FmpStockPeers> fmpBulkPeersService;
     protected final FmpService<FmpRatioTtm> fmpBulkRatioTtmService;
 
     public FmpBulkClient(FmpConfig fmpConfig, FmpHttpClient fmpHttpClient) {
@@ -40,6 +43,7 @@ public class FmpBulkClient {
         this.fmpBulkCashFlowStatementGrowthService =
                 new FmpBulkCashFlowStatementGrowthService(fmpConfig, fmpHttpClient);
         this.fmpBulkKeyMetricTtmService = new FmpBulkKeyMetricTtmService(fmpConfig, fmpHttpClient);
+        this.fmpBulkPeersService = new FmpBulkPeersService(fmpConfig, fmpHttpClient);
         this.fmpBulkRatioTtmService = new FmpBulkRatioTtmService(fmpConfig, fmpHttpClient);
     }
 
@@ -68,6 +72,10 @@ public class FmpBulkClient {
 
     public synchronized List<FmpKeyMetricTtm> keyMetricsTtm() {
         return fmpBulkKeyMetricTtmService.download();
+    }
+
+    public synchronized List<FmpStockPeers> peers() {
+        return fmpBulkPeersService.download();
     }
 
     public synchronized List<FmpRatioTtm> ratiosTtm() {
