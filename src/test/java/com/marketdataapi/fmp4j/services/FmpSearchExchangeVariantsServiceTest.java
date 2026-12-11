@@ -13,7 +13,7 @@ class FmpSearchExchangeVariantsServiceTest {
     @Test
     void relative_url_and_params() {
         var cfg = Mockito.mock(FmpConfig.class);
-        Mockito.when(cfg.fmpApiKey()).thenReturn(new com.marketdataapi.fmp4j.types.FmpApiKey("test-key"));
+        Mockito.when(cfg.fmpApiKey()).thenReturn(new com.marketdataapi.fmp4j.types.FmpApiKey("0123456789abcdef0123456789abcdef"));
         var http = Mockito.mock(FmpHttpClient.class);
         var service = new FmpSearchExchangeVariantsService(cfg, http);
         assertEquals("/search-exchange-variants", service.relativeUrl());
