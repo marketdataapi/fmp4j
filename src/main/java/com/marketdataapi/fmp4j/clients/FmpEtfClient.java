@@ -10,12 +10,14 @@ import com.marketdataapi.fmp4j.models.FmpEtfHolding;
 import com.marketdataapi.fmp4j.models.FmpEtfInfo;
 import com.marketdataapi.fmp4j.models.FmpEtfSectorWeighting;
 import com.marketdataapi.fmp4j.models.FmpNasdaqConstituent;
+import com.marketdataapi.fmp4j.models.FmpSp500Constituent;
 import com.marketdataapi.fmp4j.services.FmpEtfAssetExposureService;
 import com.marketdataapi.fmp4j.services.FmpEtfCountryWeightingService;
 import com.marketdataapi.fmp4j.services.FmpEtfHoldingService;
 import com.marketdataapi.fmp4j.services.FmpEtfInfoService;
 import com.marketdataapi.fmp4j.services.FmpEtfSectorWeightingService;
 import com.marketdataapi.fmp4j.services.FmpNasdaqConstituentService;
+import com.marketdataapi.fmp4j.services.FmpSp500ConstituentService;
 import com.marketdataapi.fmp4j.services.FmpService;
 import com.marketdataapi.fmp4j.types.FmpSymbol;
 import java.util.List;
@@ -28,6 +30,7 @@ public class FmpEtfClient {
     protected final FmpService<FmpEtfInfo> etfInfoService;
     protected final FmpService<FmpEtfSectorWeighting> etfSectorWeightingService;
     protected final FmpService<FmpNasdaqConstituent> nasdaqConstituentService;
+    protected final FmpService<FmpSp500Constituent> sp500ConstituentService;
 
     public FmpEtfClient(FmpConfig fmpConfig, FmpHttpClient fmpHttpClient) {
         this.etfAssetExposureService = new FmpEtfAssetExposureService(fmpConfig, fmpHttpClient);
@@ -36,6 +39,7 @@ public class FmpEtfClient {
         this.etfInfoService = new FmpEtfInfoService(fmpConfig, fmpHttpClient);
         this.etfSectorWeightingService = new FmpEtfSectorWeightingService(fmpConfig, fmpHttpClient);
         this.nasdaqConstituentService = new FmpNasdaqConstituentService(fmpConfig, fmpHttpClient);
+        this.sp500ConstituentService = new FmpSp500ConstituentService(fmpConfig, fmpHttpClient);
     }
 
     public synchronized List<FmpEtfAssetExposure> assetExposure(FmpSymbol symbol) {
@@ -65,5 +69,9 @@ public class FmpEtfClient {
     public synchronized List<FmpEtfSectorWeighting> sectorWeightings(FmpSymbol symbol) {
         etfSectorWeightingService.param(PARAM_SYMBOL, symbol);
         return etfSectorWeightingService.download();
+    }
+
+    public synchronized List<FmpSp500Constituent> sp500Constituents() {
+        return sp500ConstituentService.download();
     }
 }
