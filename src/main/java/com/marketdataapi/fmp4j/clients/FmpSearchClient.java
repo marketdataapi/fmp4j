@@ -4,6 +4,7 @@ import static com.marketdataapi.fmp4j.utils.FmpParameters.PARAM_SYMBOLS;
 
 import com.marketdataapi.fmp4j.cfg.FmpConfig;
 import com.marketdataapi.fmp4j.http.FmpHttpClient;
+import com.marketdataapi.fmp4j.models.FmpCompany;
 import com.marketdataapi.fmp4j.models.FmpSearchByCik;
 import com.marketdataapi.fmp4j.models.FmpSearchByCusip;
 import com.marketdataapi.fmp4j.models.FmpSearchByIsin;
@@ -15,6 +16,7 @@ import com.marketdataapi.fmp4j.services.FmpSearchByCusipService;
 import com.marketdataapi.fmp4j.services.FmpSearchByIsinService;
 import com.marketdataapi.fmp4j.services.FmpSearchByNameService;
 import com.marketdataapi.fmp4j.services.FmpSearchBySymbolService;
+import com.marketdataapi.fmp4j.services.FmpSearchExchangeVariantsService;
 import com.marketdataapi.fmp4j.services.FmpSearchPressReleasesService;
 import com.marketdataapi.fmp4j.services.FmpService;
 import com.marketdataapi.fmp4j.types.FmpCik;
@@ -31,6 +33,7 @@ public class FmpSearchClient {
     protected final FmpService<FmpSearchByIsin> fmpSearchByIsinService;
     protected final FmpService<FmpSearchByName> fmpSearchByNameService;
     protected final FmpService<FmpSearchBySymbol> fmpSearchBySymbolService;
+    protected final FmpService<FmpCompany> fmpSearchExchangeVariantsService;
     protected final FmpService<FmpSearchPressRelease> fmpSearchPressReleasesService;
 
     public FmpSearchClient(FmpConfig fmpConfig, FmpHttpClient fmpHttpClient) {
@@ -39,6 +42,7 @@ public class FmpSearchClient {
         this.fmpSearchByIsinService = new FmpSearchByIsinService(fmpConfig, fmpHttpClient);
         this.fmpSearchByNameService = new FmpSearchByNameService(fmpConfig, fmpHttpClient);
         this.fmpSearchBySymbolService = new FmpSearchBySymbolService(fmpConfig, fmpHttpClient);
+        this.fmpSearchExchangeVariantsService = new FmpSearchExchangeVariantsService(fmpConfig, fmpHttpClient);
         this.fmpSearchPressReleasesService = new FmpSearchPressReleasesService(fmpConfig, fmpHttpClient);
     }
 
@@ -65,6 +69,11 @@ public class FmpSearchClient {
     public synchronized List<FmpSearchBySymbol> bySymbol(FmpSymbol query) {
         fmpSearchBySymbolService.param("query", query);
         return fmpSearchBySymbolService.download();
+    }
+
+    public synchronized List<FmpCompany> exchangeVariants(FmpSymbol symbol) {
+        fmpSearchExchangeVariantsService.param("symbol", symbol);
+        return fmpSearchExchangeVariantsService.download();
     }
 
     public synchronized List<FmpSearchPressRelease> pressReleases(FmpSymbol symbol) {
