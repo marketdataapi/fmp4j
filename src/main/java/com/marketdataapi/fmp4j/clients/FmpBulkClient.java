@@ -9,18 +9,21 @@ import com.marketdataapi.fmp4j.models.FmpBalanceSheetStatement;
 import com.marketdataapi.fmp4j.models.FmpCashFlowStatement;
 import com.marketdataapi.fmp4j.models.FmpCashFlowStatementGrowth;
 import com.marketdataapi.fmp4j.models.FmpCompanies;
+import com.marketdataapi.fmp4j.models.FmpEodBulk;
 import com.marketdataapi.fmp4j.models.FmpKeyMetricTtm;
 import com.marketdataapi.fmp4j.models.FmpRatioTtm;
 import com.marketdataapi.fmp4j.services.FmpBulkBalanceSheetStatementService;
 import com.marketdataapi.fmp4j.services.FmpBulkCashFlowStatementGrowthService;
 import com.marketdataapi.fmp4j.services.FmpBulkCashFlowStatementService;
 import com.marketdataapi.fmp4j.services.FmpBulkCompaniesService;
+import com.marketdataapi.fmp4j.services.FmpBulkEodService;
 import com.marketdataapi.fmp4j.services.FmpBulkKeyMetricTtmService;
 import com.marketdataapi.fmp4j.services.FmpBulkRatioTtmService;
 import com.marketdataapi.fmp4j.services.FmpService;
 import com.marketdataapi.fmp4j.types.FmpPart;
 import com.marketdataapi.fmp4j.types.FmpPeriod;
 import com.marketdataapi.fmp4j.types.FmpYear;
+import java.time.LocalDate;
 import java.util.List;
 
 public class FmpBulkClient {
@@ -30,6 +33,7 @@ public class FmpBulkClient {
     protected final FmpService<FmpBalanceSheetStatement> fmpBulkBalanceSheetService;
     protected final FmpService<FmpCashFlowStatement> fmpBulkCashFlowService;
     protected final FmpService<FmpCashFlowStatementGrowth> fmpBulkCashFlowStatementGrowthService;
+    protected final FmpService<FmpEodBulk> fmpBulkEodService;
     protected final FmpService<FmpKeyMetricTtm> fmpBulkKeyMetricTtmService;
     protected final FmpService<FmpRatioTtm> fmpBulkRatioTtmService;
 
@@ -39,6 +43,7 @@ public class FmpBulkClient {
         this.fmpBulkCashFlowService = new FmpBulkCashFlowStatementService(fmpConfig, fmpHttpClient);
         this.fmpBulkCashFlowStatementGrowthService =
                 new FmpBulkCashFlowStatementGrowthService(fmpConfig, fmpHttpClient);
+        this.fmpBulkEodService = new FmpBulkEodService(fmpConfig, fmpHttpClient);
         this.fmpBulkKeyMetricTtmService = new FmpBulkKeyMetricTtmService(fmpConfig, fmpHttpClient);
         this.fmpBulkRatioTtmService = new FmpBulkRatioTtmService(fmpConfig, fmpHttpClient);
     }
@@ -64,6 +69,11 @@ public class FmpBulkClient {
         fmpBulkCashFlowStatementGrowthService.param(PARAM_YEAR, year);
         fmpBulkCashFlowStatementGrowthService.param(PARAM_PERIOD, period);
         return fmpBulkCashFlowStatementGrowthService.download();
+    }
+
+    public synchronized List<FmpEodBulk> eod(LocalDate date) {
+        fmpBulkEodService.param("date", date);
+        return fmpBulkEodService.download();
     }
 
     public synchronized List<FmpKeyMetricTtm> keyMetricsTtm() {
