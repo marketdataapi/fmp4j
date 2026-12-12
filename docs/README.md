@@ -517,7 +517,7 @@ Copied from [/developer/docs/stable#bulk](https://site.financialmodelingprep.com
 | ❌️ | `/ratios-ttm-bulk`                     |
 | ❌️ | `/peers-bulk`                          |
 | ❌️ | `/earnings-surprises-bulk`             |
-| ❌️ | `/income-statement-bulk`               |
+| ✅️ | `/income-statement-bulk`               |
 | ❌️ | `/income-statement-growth-bulk`        |
 | ✅️ | `/balance-sheet-statement-bulk`        |
 | ❌️ | `/balance-sheet-statement-growth-bulk` |

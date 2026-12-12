@@ -9,12 +9,14 @@ import com.marketdataapi.fmp4j.models.FmpBalanceSheetStatement;
 import com.marketdataapi.fmp4j.models.FmpCashFlowStatement;
 import com.marketdataapi.fmp4j.models.FmpCashFlowStatementGrowth;
 import com.marketdataapi.fmp4j.models.FmpCompanies;
+import com.marketdataapi.fmp4j.models.FmpIncomeStatement;
 import com.marketdataapi.fmp4j.models.FmpKeyMetricTtm;
 import com.marketdataapi.fmp4j.models.FmpRatioTtm;
 import com.marketdataapi.fmp4j.services.FmpBulkBalanceSheetStatementService;
 import com.marketdataapi.fmp4j.services.FmpBulkCashFlowStatementGrowthService;
 import com.marketdataapi.fmp4j.services.FmpBulkCashFlowStatementService;
 import com.marketdataapi.fmp4j.services.FmpBulkCompaniesService;
+import com.marketdataapi.fmp4j.services.FmpBulkIncomeStatementService;
 import com.marketdataapi.fmp4j.services.FmpBulkKeyMetricTtmService;
 import com.marketdataapi.fmp4j.services.FmpBulkRatioTtmService;
 import com.marketdataapi.fmp4j.services.FmpService;
@@ -30,6 +32,7 @@ public class FmpBulkClient {
     protected final FmpService<FmpBalanceSheetStatement> fmpBulkBalanceSheetService;
     protected final FmpService<FmpCashFlowStatement> fmpBulkCashFlowService;
     protected final FmpService<FmpCashFlowStatementGrowth> fmpBulkCashFlowStatementGrowthService;
+    protected final FmpService<FmpIncomeStatement> fmpBulkIncomeStatementService;
     protected final FmpService<FmpKeyMetricTtm> fmpBulkKeyMetricTtmService;
     protected final FmpService<FmpRatioTtm> fmpBulkRatioTtmService;
 
@@ -39,6 +42,7 @@ public class FmpBulkClient {
         this.fmpBulkCashFlowService = new FmpBulkCashFlowStatementService(fmpConfig, fmpHttpClient);
         this.fmpBulkCashFlowStatementGrowthService =
                 new FmpBulkCashFlowStatementGrowthService(fmpConfig, fmpHttpClient);
+        this.fmpBulkIncomeStatementService = new FmpBulkIncomeStatementService(fmpConfig, fmpHttpClient);
         this.fmpBulkKeyMetricTtmService = new FmpBulkKeyMetricTtmService(fmpConfig, fmpHttpClient);
         this.fmpBulkRatioTtmService = new FmpBulkRatioTtmService(fmpConfig, fmpHttpClient);
     }
@@ -64,6 +68,12 @@ public class FmpBulkClient {
         fmpBulkCashFlowStatementGrowthService.param(PARAM_YEAR, year);
         fmpBulkCashFlowStatementGrowthService.param(PARAM_PERIOD, period);
         return fmpBulkCashFlowStatementGrowthService.download();
+    }
+
+    public synchronized List<FmpIncomeStatement> incomeStatements(FmpYear year, FmpPeriod period) {
+        fmpBulkIncomeStatementService.param(PARAM_YEAR, year);
+        fmpBulkIncomeStatementService.param(PARAM_PERIOD, period);
+        return fmpBulkIncomeStatementService.download();
     }
 
     public synchronized List<FmpKeyMetricTtm> keyMetricsTtm() {
